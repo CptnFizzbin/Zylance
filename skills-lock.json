@@ -1,0 +1,23 @@
+{
+  "skills": {
+    "architecture-review": {
+      "commit": "f1319aa483cb73f08297ccd3063560212ed9cd4b",
+      "computedHash": "f0cc694d2eb2a3ebd50f347522137e2692b562b30ed921299e2c2c454202fc8b",
+      "installMode": "copy",
+      "ref": "main",
+      "skillPath": "skills/architecture-review/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
+    },
+    "comment-review": {
+      "commit": "f1319aa483cb73f08297ccd3063560212ed9cd4b",
+      "computedHash": "68e56d47cc7d4224371e631e8a12f4c497feb8df27598d9d3d20fbae730d4c86",
+      "installMode": "copy",
+      "ref": "main",
+      "skillPath": "skills/comment-review/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
