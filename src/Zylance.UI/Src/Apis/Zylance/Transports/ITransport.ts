@@ -1,4 +1,4 @@
-import { WebSocketTransport } from "@/Apis/Zylance/Transports/WebSocketTransport"
+import { WebSocketTransport } from "./WebSocketTransport.ts"
 
 export interface ITransport {
   send: (message: string) => void
@@ -16,7 +16,7 @@ declare global {
 export async function getTransport(): Promise<ITransport> {
   if (window.zylance) {
     const { websocketUrl } = window.zylance
-    console.log(`Initializing Zylance WebSocket Transport: ${websocketUrl}`)
+    console.debug(`Initializing Zylance WebSocket Transport: ${websocketUrl}`)
     return await WebSocketTransport.connect(window.zylance.websocketUrl)
   }
 

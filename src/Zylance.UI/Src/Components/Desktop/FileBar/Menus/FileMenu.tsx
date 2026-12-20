@@ -11,12 +11,12 @@ import {
   Typography,
 } from "@mui/material"
 import type { FC } from "react"
-import {
-  FileBarMenu,
-  type MenuBarMenuProps,
-} from "@/Components/Desktop/FileBar/Menus/MenuBase"
-import { useImportService } from "@/Components/Import/ImportContext"
-import { useZylance } from "@/Hooks/UseZylance"
+
+import { useImportService } from "@/Components/Import/ImportService.ts"
+import { useZylance } from "@/Hooks/UseZylance.ts"
+
+import type { MenuBarMenuProps } from "./MenuBase.tsx"
+import { FileBarMenu } from "./MenuBase.tsx"
 
 export const FileMenu: FC<Omit<MenuBarMenuProps, "label">> = ({
   onClose,
@@ -33,7 +33,7 @@ export const FileMenu: FC<Omit<MenuBarMenuProps, "label">> = ({
   }
 
   return (
-    <FileBarMenu {...props} label={"File"} onClose={onClose}>
+    <FileBarMenu {...props} label="File" onClose={onClose}>
       <MenuItem onClick={onMenuClick(() => zylanceApi.vault.createVault())}>
         <ListItemIcon>
           <AddIcon fontSize="small" />

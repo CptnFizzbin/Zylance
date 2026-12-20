@@ -1,11 +1,8 @@
-import {
-  Checkbox,
-  type CheckboxProps,
-  FormControlLabel,
-  FormHelperText,
-} from "@mui/material"
+import type { CheckboxProps } from "@mui/material"
+import { Checkbox, FormControlLabel, FormHelperText } from "@mui/material"
 import type { FC } from "react"
-import { useFieldContext } from "../AppFormContext"
+
+import { useFieldContext } from "@/Integrations/tanstack-form/AppFormContext.ts"
 
 export interface CheckboxFieldProps
   extends Omit<CheckboxProps, "checked" | "onChange"> {
@@ -26,7 +23,7 @@ export const CheckboxField: FC<CheckboxFieldProps> = ({
   return (
     <>
       <FormControlLabel
-        control={
+        control={(
           <Checkbox
             checked={field.state.value}
             onChange={(e) => field.handleChange(e.target.checked)}
@@ -34,7 +31,7 @@ export const CheckboxField: FC<CheckboxFieldProps> = ({
             disabled={disabled}
             aria-label={label}
           />
-        }
+        )}
         label={label}
       />
       {error && <FormHelperText error>{error}</FormHelperText>}

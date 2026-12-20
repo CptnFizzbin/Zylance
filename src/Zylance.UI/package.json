@@ -2,20 +2,16 @@
   "name": "zylance",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": "^26.0.0"
-  },
   "scripts": {
     "start": "yarn build:contract && vite --port 3000",
     "build": "yarn build:contract -c Release && yarn build:ui",
     "build:ui": "yarn tsc && vite build",
+    "tsc": "node ./node_modules/typescript-7/bin/tsc",
     "build:contract": "dotnet build ../Zylance.Contract",
     "preview": "vite preview",
     "test": "yarn build:contract && vitest run",
-    "format": "biome format",
-    "lint": "biome lint",
-    "check": "biome check",
-    "fix": "yarn check --fix"
+    "lint": "eslint --cache --cache-location=node_modules/.tmp/.eslintcache",
+    "fix": "yarn lint --fix"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -44,7 +40,7 @@
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",
-    "@biomejs/biome": "2.5.3",
+    "@cptn-fizzbin/eslint-plugin": "^0.1.1",
     "@rolldown/plugin-babel": "^0.2.3",
     "@tanstack/devtools-vite": "^0.8.1",
     "@testing-library/dom": "^10.4.1",
@@ -55,11 +51,17 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
     "babel-plugin-react-compiler": "^1.0.0",
+    "eslint": "^9.39.5",
+    "jiti": "^2.7.0",
     "jsdom": "^29.1.1",
-    "typescript": "^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-7": "npm:typescript@^7.0.2",
     "vite": "^8.1.6",
     "vitest": "^5.0.5",
     "web-vitals": "^5.3.0"
   },
-  "packageManager": "yarn@4.17.1"
+  "packageManager": "yarn@4.17.1",
+  "engines": {
+    "node": "^26.0.0"
+  }
 }

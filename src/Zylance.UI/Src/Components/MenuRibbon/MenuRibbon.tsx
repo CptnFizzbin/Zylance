@@ -23,7 +23,7 @@ export const MenuRibbon: FC = () => {
       }}
     >
       <Stack
-        direction={"row"}
+        direction="row"
         sx={{
           gap: 2,
           textAlign: "center",
@@ -32,7 +32,7 @@ export const MenuRibbon: FC = () => {
         }}
       >
         <Typography>MenuRibbon</Typography>
-        <Divider orientation={"vertical"} flexItem />
+        <Divider orientation="vertical" flexItem />
         <Typography>Waiting for implementation...</Typography>
       </Stack>
     </Paper>

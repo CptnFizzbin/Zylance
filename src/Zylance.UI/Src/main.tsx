@@ -3,12 +3,12 @@ import GlobalStyles from "@mui/material/GlobalStyles"
 import { ThemeProvider } from "@mui/system"
 import { StrictMode } from "react"
 import ReactDOM from "react-dom/client"
-import { App, TanStackQueryProviderContext } from "@/App"
-import { theme } from "./Integrations/mui/Theme"
-import * as TanStackQueryProvider from "./Integrations/tanstack-query/root-provider"
 
+import { App, TanStackQueryProviderContext } from "./App.tsx"
+import { ZylanceProvider } from "./Contexts/ZylanceContext.tsx"
+import { theme } from "./Integrations/mui/Theme.ts"
+import * as TanStackQueryProvider from "./Integrations/tanstack-query/RootProvider.tsx"
 import "./styles.css"
-import { ZylanceProvider } from "@/Contexts/ZylanceContext"
 
 // Render the app
 const rootElement = document.getElementById("app")

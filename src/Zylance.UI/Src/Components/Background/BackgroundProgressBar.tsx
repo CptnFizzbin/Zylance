@@ -1,6 +1,7 @@
 import { LinearProgress } from "@mui/material"
 import type { FC } from "react"
-import { isTaskWithProgress, useBackgroundTasks } from "./useBackgroundTasks"
+
+import { isTaskWithProgress, useBackgroundTasks } from "./UseBackgroundTasks.ts"
 
 export const BackgroundProgressBar: FC = () => {
   const tasks = useBackgroundTasks()
@@ -18,8 +19,8 @@ export const BackgroundProgressBar: FC = () => {
   const hasProgress = tasksWithProgress.length > 0
 
   const aggregateProgress = hasProgress
-    ? tasksWithProgress.reduce((sum, task) => sum + task.progress, 0) /
-      tasksWithProgress.length
+    ? tasksWithProgress.reduce((sum, task) => sum + task.progress, 0)
+    / tasksWithProgress.length
     : 0
 
   return (

@@ -1,6 +1,6 @@
+import { ZylanceActions } from "$Generated/ZylanceConstants.ts"
+import type { ZylanceClient } from "@/Apis/Zylance/ZylanceClient.ts"
 import type * as LedgerTypes from "@Contract/api/Ledger"
-import { ZylanceActions } from "$Generated/ZylanceConstants"
-import type { ZylanceClient } from "../ZylanceClient"
 
 export function createLedgerApi(client: ZylanceClient) {
   return {

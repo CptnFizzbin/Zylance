@@ -1,2 +1,2 @@
-export { HexagonSpinner } from "./HexagonSpinner"
-export { ProgressBar } from "./ProgressBar"
+export { HexagonSpinner } from "./HexagonSpinner.tsx"
+export { ProgressBar } from "./ProgressBar.tsx"

@@ -57,6 +57,11 @@ jobs:
       - name: Build
         run: dotnet build -c Release --no-restore
 
+      # Runs after the build so the UI's node_modules and generated contract types exist.
+      - name: Lint UI (ESLint)
+        working-directory: src/Zylance.UI
+        run: yarn lint
+
       - name: Install Playwright Browsers
         run: pwsh tests/Zylance.Desktop.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
-import { useZylanceApi } from "@/Hooks/UseZylance"
+
+import { useZylanceApi } from "@/Hooks/UseZylance.ts"
 
 interface BackgroundTask {
   taskId: string

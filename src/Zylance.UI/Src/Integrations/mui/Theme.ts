@@ -53,9 +53,9 @@ export const theme = createTheme({
     fontFamily: [
       "-apple-system",
       "BlinkMacSystemFont",
-      '"Segoe UI"',
+      "\"Segoe UI\"",
       "Roboto",
-      '"Helvetica Neue"',
+      "\"Helvetica Neue\"",
       "Arial",
       "sans-serif",
     ].join(","),
@@ -91,11 +91,11 @@ export const theme = createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          backgroundImage: "none",
-          backgroundColor: alpha("#1a1a1a", 0.6),
-          backdropFilter: "blur(20px)",
-          border: `1px solid ${alpha("#d4af37", 0.15)}`,
-          transition: "all 0.3s ease-in-out",
+          "backgroundImage": "none",
+          "backgroundColor": alpha("#1a1a1a", 0.6),
+          "backdropFilter": "blur(20px)",
+          "border": `1px solid ${alpha("#d4af37", 0.15)}`,
+          "transition": "all 0.3s ease-in-out",
           "&:hover": {
             border: `1px solid ${alpha("#d4af37", 0.3)}`,
             boxShadow: `0 8px 32px ${alpha("#d4af37", 0.15)}`,
@@ -111,14 +111,14 @@ export const theme = createTheme({
           transition: "all 0.2s ease-in-out",
         },
         contained: {
-          boxShadow: `0 4px 12px ${alpha("#d4af37", 0.3)}`,
+          "boxShadow": `0 4px 12px ${alpha("#d4af37", 0.3)}`,
           "&:hover": {
             boxShadow: `0 6px 20px ${alpha("#d4af37", 0.4)}`,
             transform: "translateY(-1px)",
           },
         },
         outlined: {
-          borderWidth: "2px",
+          "borderWidth": "2px",
           "&:hover": {
             borderWidth: "2px",
             backgroundColor: alpha("#d4af37", 0.08),
@@ -150,8 +150,8 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           "& .MuiOutlinedInput-root": {
-            backgroundColor: alpha("#1a1a1a", 0.5),
-            backdropFilter: "blur(10px)",
+            "backgroundColor": alpha("#1a1a1a", 0.5),
+            "backdropFilter": "blur(10px)",
             "&:hover": {
               backgroundColor: alpha("#1a1a1a", 0.7),
             },
@@ -173,14 +173,14 @@ export const theme = createTheme({
     MuiMenuItem: {
       styleOverrides: {
         root: {
-          borderRadius: "6px",
-          margin: "2px 8px",
-          transition: "all 0.2s ease-in-out",
+          "borderRadius": "6px",
+          "margin": "2px 8px",
+          "transition": "all 0.2s ease-in-out",
           "&:hover": {
             backgroundColor: alpha("#d4af37", 0.12),
           },
           "&.Mui-selected": {
-            backgroundColor: alpha("#d4af37", 0.16),
+            "backgroundColor": alpha("#d4af37", 0.16),
             "&:hover": {
               backgroundColor: alpha("#d4af37", 0.2),
             },
