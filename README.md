@@ -93,3 +93,12 @@ dotnet csharpier --check .
 - **[Import/Export Formats](./Docs/Formats/)** - Supported file formats for
   financial data import/export
 
+## License
+
+Zylance is licensed under the [GNU General Public License v3.0 only](./LICENSE)
+(`GPL-3.0-only`). Anything you distribute that is built on Zylance must also be
+released under the GPL-3.0, with its source code.
+
+The OFX specification files in [`docs/Formats/Ofx`](./docs/Formats/Ofx/) are
+third-party material and are not covered by this license. See
+[their notice](./docs/Formats/Ofx/NOTICE.md).

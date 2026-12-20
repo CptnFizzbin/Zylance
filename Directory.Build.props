@@ -10,6 +10,7 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
 
     <RepositoryUrl>https://github.com/CptnFizzbin/Zylance</RepositoryUrl>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
 
     <!-- Enable CI-only stricter settings when runner sets CI environment variable -->
     <ContinuousIntegrationBuild Condition="'$(CI)' != ''">true</ContinuousIntegrationBuild>
