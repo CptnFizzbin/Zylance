@@ -10,10 +10,10 @@
 
 import { Route as rootRouteImport } from './Routes/__root'
 import { Route as VaultRouteRouteImport } from './Routes/vault/route'
-import { Route as VaultIndexRouteImport } from './Routes/vault/index'
 import { Route as LockedIndexRouteImport } from './Routes/locked/index'
-import { Route as LockedUnlockVaultRouteImport } from './Routes/locked/unlock-vault'
 import { Route as LockedSelectVaultRouteImport } from './Routes/locked/select-vault'
+import { Route as LockedUnlockVaultRouteImport } from './Routes/locked/unlock-vault'
+import { Route as VaultIndexRouteImport } from './Routes/vault/index'
 import { Route as VaultLedgerIndexRouteImport } from './Routes/vault/ledger/index'
 
 const VaultRouteRoute = VaultRouteRouteImport.update({
@@ -21,14 +21,14 @@ const VaultRouteRoute = VaultRouteRouteImport.update({
   path: '/vault',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VaultIndexRoute = VaultIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => VaultRouteRoute,
-} as any)
 const LockedIndexRoute = LockedIndexRouteImport.update({
   id: '/locked/',
   path: '/locked/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LockedSelectVaultRoute = LockedSelectVaultRouteImport.update({
+  id: '/locked/select-vault',
+  path: '/locked/select-vault',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LockedUnlockVaultRoute = LockedUnlockVaultRouteImport.update({
@@ -36,10 +36,10 @@ const LockedUnlockVaultRoute = LockedUnlockVaultRouteImport.update({
   path: '/locked/unlock-vault',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LockedSelectVaultRoute = LockedSelectVaultRouteImport.update({
-  id: '/locked/select-vault',
-  path: '/locked/select-vault',
-  getParentRoute: () => rootRouteImport,
+const VaultIndexRoute = VaultIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => VaultRouteRoute,
 } as any)
 const VaultLedgerIndexRoute = VaultLedgerIndexRouteImport.update({
   id: '/ledger/',
@@ -113,18 +113,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VaultRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vault/': {
-      id: '/vault/'
-      path: '/'
-      fullPath: '/vault/'
-      preLoaderRoute: typeof VaultIndexRouteImport
-      parentRoute: typeof VaultRouteRoute
-    }
     '/locked/': {
       id: '/locked/'
       path: '/locked'
       fullPath: '/locked/'
       preLoaderRoute: typeof LockedIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locked/select-vault': {
+      id: '/locked/select-vault'
+      path: '/locked/select-vault'
+      fullPath: '/locked/select-vault'
+      preLoaderRoute: typeof LockedSelectVaultRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locked/unlock-vault': {
@@ -134,12 +134,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LockedUnlockVaultRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/locked/select-vault': {
-      id: '/locked/select-vault'
-      path: '/locked/select-vault'
-      fullPath: '/locked/select-vault'
-      preLoaderRoute: typeof LockedSelectVaultRouteImport
-      parentRoute: typeof rootRouteImport
+    '/vault/': {
+      id: '/vault/'
+      path: '/'
+      fullPath: '/vault/'
+      preLoaderRoute: typeof VaultIndexRouteImport
+      parentRoute: typeof VaultRouteRoute
     }
     '/vault/ledger/': {
       id: '/vault/ledger/'
