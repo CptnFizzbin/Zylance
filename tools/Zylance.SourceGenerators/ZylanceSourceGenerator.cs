@@ -21,21 +21,17 @@ public class ZylanceSourceGenerator : IIncrementalGenerator
     {
         var allControllers = FindControllers(context);
 
-        context.RegisterSourceOutput(
-            allControllers,
-            static (spc, controller) => RegisterControllerCodeGenerator.Execute(controller, spc)
+        context.RegisterSourceOutput(allControllers, static (spc, controller) =>
+            RegisterControllerCodeGenerator.Execute(controller, spc)
         );
 
-        context.RegisterSourceOutput(
-            allControllers.Collect(),
-            static (spc, controllers) =>
-            {
-                foreach (var diagnostic in controllers.SelectMany(controller => controller.AllDiagnostics))
-                    spc.ReportDiagnostic(diagnostic);
+        context.RegisterSourceOutput(allControllers.Collect(), static (spc, controllers) =>
+        {
+            foreach (var diagnostic in controllers.SelectMany(controller => controller.AllDiagnostics))
+                spc.ReportDiagnostic(diagnostic);
 
-                AddZylanceRouterCodeGenerator.Execute(controllers, spc);
-            }
-        );
+            AddZylanceRouterCodeGenerator.Execute(controllers, spc);
+        });
     }
 
     private static IncrementalValuesProvider<ControllerInfo> FindControllers(
