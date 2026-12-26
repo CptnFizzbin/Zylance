@@ -66,8 +66,7 @@ public class LocalLedgerManager(LocalVaultDbContext dbContext) : ILedgerManager
     /// <inheritdoc />
     public async Task<LedgerEntryModel> DeleteAsync(Guid recordId)
     {
-        var entity =
-            await dbContext.LedgerEntries.FindAsync(recordId)
+        var entity = await dbContext.LedgerEntries.FindAsync(recordId)
             ?? throw new KeyNotFoundException($"Ledger entry with ID {recordId} not found");
 
         dbContext.LedgerEntries.Remove(entity);

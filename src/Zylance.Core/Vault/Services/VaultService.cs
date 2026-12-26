@@ -21,18 +21,15 @@ public class VaultService(
     /// </summary>
     public async Task<VaultRef> OpenVault()
     {
-        return await backgroundTaskService.WithProgress(
-            "Opening vault...",
-            async _ =>
-            {
-                var vault = await vaultProvider.OpenVault();
-                var vaultId = Guid.NewGuid().ToString();
+        return await backgroundTaskService.WithProgress("Opening vault...", async _ =>
+        {
+            var vault = await vaultProvider.OpenVault();
+            var vaultId = Guid.NewGuid().ToString();
 
-                vaultContext.OpenVault(vault);
+            vaultContext.OpenVault(vault);
 
-                return new VaultRef { Id = vaultId };
-            }
-        );
+            return new VaultRef { Id = vaultId };
+        });
     }
 
     /// <summary>
@@ -40,18 +37,15 @@ public class VaultService(
     /// </summary>
     public async Task<VaultRef> CreateVault()
     {
-        return await backgroundTaskService.WithProgress(
-            "Creating new vault...",
-            async _ =>
-            {
-                var vault = await vaultProvider.CreateVault();
+        return await backgroundTaskService.WithProgress("Creating new vault...", async _ =>
+        {
+            var vault = await vaultProvider.CreateVault();
 
-                var vaultId = Guid.NewGuid().ToString();
-                vaultContext.OpenVault(vault);
+            var vaultId = Guid.NewGuid().ToString();
+            vaultContext.OpenVault(vault);
 
-                return new VaultRef { Id = vaultId };
-            }
-        );
+            return new VaultRef { Id = vaultId };
+        });
     }
 
     /// <summary>
