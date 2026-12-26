@@ -1,7 +1,7 @@
 {
   "name": "zylance",
-  "license": "GPL-3.0-or-later",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "start": "yarn build:contract && vite --port 3000",
