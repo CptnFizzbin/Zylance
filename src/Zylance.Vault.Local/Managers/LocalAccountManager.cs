@@ -59,8 +59,7 @@ public class LocalAccountManager(LocalVaultDbContext dbContext) : IAccountManage
     /// <exception cref="KeyNotFoundException">Thrown when the account is not found</exception>
     public async Task<AccountModel> DeleteAsync(string recordId)
     {
-        var entity =
-            await dbContext.Accounts.FindAsync(recordId)
+        var entity = await dbContext.Accounts.FindAsync(recordId)
             ?? throw new KeyNotFoundException($"Account with ID {recordId} not found");
         dbContext.Accounts.Remove(entity);
         await dbContext.SaveChangesAsync();
@@ -153,8 +152,7 @@ public class LocalAccountManager(LocalVaultDbContext dbContext) : IAccountManage
     public async Task<AccountModel> DeleteAsync(Guid recordId)
     {
         // Convert Guid to string for lookup
-        var entity =
-            await dbContext.Accounts.FindAsync(recordId.ToString())
+        var entity = await dbContext.Accounts.FindAsync(recordId.ToString())
             ?? throw new KeyNotFoundException($"Account with ID {recordId} not found");
         dbContext.Accounts.Remove(entity);
         await dbContext.SaveChangesAsync();
