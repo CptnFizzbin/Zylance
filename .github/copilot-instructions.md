@@ -23,7 +23,7 @@ Before building the project, ensure the following are installed and configured:
 
 - **Node.js** and **Corepack** - Required for frontend builds. Enable corepack
   with: `corepack enable`
-- **.NET 10.0 SDK** - Required for backend builds
+- **.NET 11.0 SDK** - Required for backend builds
 
 ## Architecture
 
@@ -467,7 +467,7 @@ warnings.
 
 ## Technology Stack
 
-- **.NET 10.0** - Target framework
+- **.NET 11.0** - Target framework
 - **Photino.NET** - Native desktop windowing
 - **React + TypeScript** - Frontend UI
 - **Vite** - Frontend build tool
@@ -479,13 +479,13 @@ warnings.
 
 #### Backend (.NET)
 
-**Microsoft.Extensions.DependencyInjection** (10.0.2+)
+**Microsoft.Extensions.DependencyInjection** (11.0.1+)
 
 - Built-in .NET dependency injection container
 - Used throughout the application for service registration and resolution
 - All controllers, services, and providers are registered via DI
 
-**Microsoft.EntityFrameworkCore** (10.0.2+)
+**Microsoft.EntityFrameworkCore** (11.0.1+)
 
 - ORM for database access in `Zylance.Vault.Local`
 - Handles migrations, change tracking, and LINQ queries

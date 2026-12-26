@@ -15,11 +15,11 @@ steps:
   - name: Verify Prerequisites
     description: Check that required tools are available
     commands:
-      - description: Check .NET SDK version (requires .NET 10.0)
+      - description: Check .NET SDK version (requires .NET 11.0)
         command: dotnet --version
         expect: 
           regex: "^10\\.0\\.\\d+"
-          message: ".NET 10.0 SDK is required. Install from https://dotnet.microsoft.com/download"
+          message: ".NET 11.0 SDK is required. Install from https://dotnet.microsoft.com/download"
 
       - description: Check Node.js version (requires Node.js 26.x)
         command: node --version
@@ -101,7 +101,7 @@ project_info:
     - csharp
     - typescript
   frameworks:
-    - dotnet: "10.0"
+    - dotnet: "11.0"
     - react: "19.x"
     - vite: "7.x"
   
