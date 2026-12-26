@@ -8,7 +8,7 @@ An OpenSource finance and budgeting app
 
 ## Development
 
-- Built with .NET 10.0
+- Built with .NET 11.0
 - Frontend: React + TypeScript + Vite
 - Desktop: Photino.NET
 - Communication: Protocol Buffers over custom transport layer

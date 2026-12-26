@@ -8,10 +8,19 @@ fi
 
 cd "$CLAUDE_PROJECT_DIR"
 
-# --- .NET 10 SDK ---
-if ! command -v dotnet >/dev/null 2>&1 || ! dotnet --list-sdks | grep -q '^10\.'; then
+# --- .NET 11 SDK ---
+# Ubuntu's own archive doesn't carry .NET 11, so use Canonical's backports PPA.
+# add-apt-repository needs api.launchpad.net (blocked here), so add it by hand.
+if ! command -v dotnet >/dev/null 2>&1 || ! dotnet --list-sdks | grep -q '^11\.'; then
+  install -d /etc/apt/keyrings
+  curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x45A3F127159BE9E5017811C62125B164E8E5D3FA" \
+    -o /etc/apt/keyrings/dotnet-backports.asc
+  # shellcheck disable=SC1091
+  . /etc/os-release
+  echo "deb [signed-by=/etc/apt/keyrings/dotnet-backports.asc] https://ppa.launchpadcontent.net/dotnet/backports/ubuntu $VERSION_CODENAME main" \
+    > /etc/apt/sources.list.d/dotnet-backports.list
   apt-get update -qq
-  apt-get install -y -qq dotnet-sdk-10.0
+  apt-get install -y -qq dotnet-sdk-11.0
 fi
 
 # --- Node.js (project requires ^26; base image ships older LTS versions) ---
