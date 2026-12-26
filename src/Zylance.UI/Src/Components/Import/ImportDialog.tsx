@@ -1,13 +1,14 @@
 import { Dialog, DialogTitle } from "@mui/material"
 import type { FC } from "react"
-import { AccountsDialogContent } from "@/Components/Import/DialogContent/AccountsDialogContent"
-import { CancelledDialogContent } from "@/Components/Import/DialogContent/CancelledDialogContent"
-import { ErrorDialogContent } from "@/Components/Import/DialogContent/ErrorDialogContent"
-import { FinishedDialogContent } from "@/Components/Import/DialogContent/FinishedDialogContent"
-import { ImportingDialogContent } from "@/Components/Import/DialogContent/ImportingDialogContent"
-import { ReadingDialogContent } from "@/Components/Import/DialogContent/ReadingDialogContent"
-import { SelectFileDialogContent } from "@/Components/Import/DialogContent/SelectFileDialogContent"
-import { useImportService } from "@/Components/Import/ImportContext"
+
+import { AccountsDialogContent } from "./DialogContent/AccountsDialogContent.tsx"
+import { CancelledDialogContent } from "./DialogContent/CancelledDialogContent.tsx"
+import { ErrorDialogContent } from "./DialogContent/ErrorDialogContent.tsx"
+import { FinishedDialogContent } from "./DialogContent/FinishedDialogContent.tsx"
+import { ImportingDialogContent } from "./DialogContent/ImportingDialogContent.tsx"
+import { ReadingDialogContent } from "./DialogContent/ReadingDialogContent.tsx"
+import { SelectFileDialogContent } from "./DialogContent/SelectFileDialogContent.tsx"
+import { useImportService } from "./ImportService.ts"
 
 export interface ImportDialogProps {
   open: boolean

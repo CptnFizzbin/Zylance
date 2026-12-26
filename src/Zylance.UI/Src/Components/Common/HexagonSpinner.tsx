@@ -23,8 +23,8 @@ const Hex = styled(Box, {
 }))
 
 export interface HexagonSpinnerProps {
-  size?: number
-  color?: string
+  "size"?: number
+  "color"?: string
   "aria-label"?: string
 }
 

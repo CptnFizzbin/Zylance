@@ -79,6 +79,8 @@ This prevents overwhelming the developer with too many new concepts simultaneous
 - Fast, modern tool built in Rust
 - Reduces configuration complexity
 - Configuration in `Zylance.UI/biome.json`
+- **Superseded:** linting and formatting moved to ESLint with the shared
+  `@cptn-fizzbin/eslint-plugin` configs (`Zylance.UI/eslint.config.ts`)
 
 **Vitest**
 - Testing framework familiar from BDD-style test frameworks like RSpec

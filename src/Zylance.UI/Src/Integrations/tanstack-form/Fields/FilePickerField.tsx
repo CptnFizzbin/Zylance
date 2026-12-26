@@ -1,8 +1,9 @@
-import type { FileFilter, FileRef } from "@Contract/models/File"
 import { Button, Stack, TextField } from "@mui/material"
 import type { FC } from "react"
-import { useZylanceApi } from "@/Hooks/UseZylance"
-import { useFieldContext } from "../AppFormContext"
+
+import { useZylanceApi } from "@/Hooks/UseZylance.ts"
+import { useFieldContext } from "@/Integrations/tanstack-form/AppFormContext.ts"
+import type { FileFilter, FileRef } from "@Contract/models/File"
 
 interface SelectFileProps {
   mode: "select"
@@ -67,7 +68,7 @@ export const FilePickerField: FC<FilePickerFieldProps> = ({
         value={field.state.value?.filename || ""}
         size="small"
         variant="outlined"
-        placeholder={"No file selected"}
+        placeholder="No file selected"
         disabled
         slotProps={{
           input: {

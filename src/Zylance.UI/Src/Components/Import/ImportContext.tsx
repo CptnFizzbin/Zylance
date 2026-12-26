@@ -1,3 +1,10 @@
+import { useMutation } from "@tanstack/react-query"
+import type { FC, PropsWithChildren } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { catchError, EMPTY, filter } from "rxjs"
+
+import { ZylanceEvents } from "$Generated/ZylanceConstants.ts"
+import { useZylanceApi } from "@/Hooks/UseZylance.ts"
 import type {
   ImportCancelledEvt,
   ImportErrorEvt,
@@ -8,63 +15,11 @@ import type {
 } from "@Contract/api/Import"
 import type { AccountData } from "@Contract/models/Account"
 import type { FileRef } from "@Contract/models/File"
-import { useMutation } from "@tanstack/react-query"
-import {
-  createContext,
-  type FC,
-  type PropsWithChildren,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react"
-import { catchError, EMPTY, filter } from "rxjs"
-import { ImportDialog } from "@/Components/Import/ImportDialog"
-import {
-  type ImportForm,
-  useImportForm,
-} from "@/Components/Import/UseImportForm"
-import { useZylanceApi } from "@/Hooks/UseZylance"
-import { ZylanceEvents } from "$Generated/ZylanceConstants"
 
-export type ImportStep =
-  | "selectFile"
-  | "reading"
-  | "accounts"
-  | "importing"
-  | "finished"
-  | "error"
-  | "cancelled"
-
-export interface ImportState {
-  openDialog: () => void
-  closeDialog: () => void
-  uploadFile: (fileRef: FileRef) => void
-  cancelImport: () => void
-  setAccounts: (accounts: AccountData[]) => void
-
-  reset: () => void
-
-  form: ImportForm
-
-  importId: string | null
-  importStep: ImportStep
-  setImportStep: (importStep: ImportStep) => void
-
-  error: Error | null
-  setError: (error: Error | null) => void
-}
-
-export const ImportContext = createContext<ImportState | null>(null)
-
-export const useImportService = () => {
-  const context = useContext(ImportContext)
-  if (!context) {
-    throw new Error("useImportService must be used within an ImportProvider")
-  }
-  return context
-}
+import { ImportDialog } from "./ImportDialog.tsx"
+import type { ImportState, ImportStep } from "./ImportService.ts"
+import { ImportContext } from "./ImportService.ts"
+import { useImportForm } from "./UseImportForm.ts"
 
 export const ImportProvider: FC<PropsWithChildren> = ({ children }) => {
   const zylanceApi = useZylanceApi()
@@ -91,8 +46,8 @@ export const ImportProvider: FC<PropsWithChildren> = ({ children }) => {
   const uploadFile = useMutation({
     mutationFn: async (fileRef: FileRef) => {
       if (!fileRef) return
-      const { importId } = await zylanceApi.import.uploadFile({ fileRef })
-      setImportId(importId)
+      const { importId: newImportId } = await zylanceApi.import.uploadFile({ fileRef })
+      setImportId(newImportId)
       setImportStep("reading")
     },
     onError: onError,

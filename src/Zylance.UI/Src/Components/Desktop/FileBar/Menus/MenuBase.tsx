@@ -1,11 +1,6 @@
 import { Button, Grow, MenuList, Paper, Popper } from "@mui/material"
-import {
-  type FC,
-  type KeyboardEvent,
-  type PropsWithChildren,
-  useEffect,
-  useRef,
-} from "react"
+import type { FC, KeyboardEvent, PropsWithChildren } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export interface MenuBarMenuProps extends PropsWithChildren {
   label: string
@@ -21,7 +16,7 @@ export const FileBarMenu: FC<MenuBarMenuProps> = ({
   onClose,
   children,
 }) => {
-  const anchorRef = useRef<HTMLButtonElement>(null)
+  const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null)
 
   function handleListKeyDown(event: KeyboardEvent) {
     if (event.key === "Tab") {
@@ -35,29 +30,29 @@ export const FileBarMenu: FC<MenuBarMenuProps> = ({
   const prevOpen = useRef(open)
   useEffect(() => {
     if (prevOpen.current && !open) {
-      anchorRef.current?.focus()
+      anchorEl?.focus()
     }
 
     prevOpen.current = open
-  }, [open])
+  }, [open, anchorEl])
 
   return (
     <>
       <Button
-        ref={anchorRef}
+        ref={setAnchorEl}
         id={`menuButton-${label}`}
         aria-controls={open ? `menu-${label}` : undefined}
         aria-expanded={open ? "true" : undefined}
         aria-haspopup="true"
         onClick={() => onClick()}
         sx={{
-          fontSize: "12px",
-          padding: "2px 4px",
-          color: "text.primary",
-          minWidth: 0,
-          textTransform: "capitalize",
-          borderRadius: 1,
-          transition: "all 0.2s ease-in-out",
+          "fontSize": "12px",
+          "padding": "2px 4px",
+          "color": "text.primary",
+          "minWidth": 0,
+          "textTransform": "capitalize",
+          "borderRadius": 1,
+          "transition": "all 0.2s ease-in-out",
           "&:hover": {
             backgroundColor: (theme) => `${theme.palette.primary.main}15`,
             color: "primary.main",
@@ -73,7 +68,7 @@ export const FileBarMenu: FC<MenuBarMenuProps> = ({
 
       <Popper
         open={open}
-        anchorEl={anchorRef.current}
+        anchorEl={anchorEl}
         placement="bottom-start"
         transition
         disablePortal
@@ -95,7 +90,7 @@ export const FileBarMenu: FC<MenuBarMenuProps> = ({
               <MenuList
                 dense
                 autoFocusItem={open}
-                role={"menu"}
+                role="menu"
                 id={`menu-${label}`}
                 aria-labelledby={`menuButton-${label}`}
                 onKeyDown={handleListKeyDown}

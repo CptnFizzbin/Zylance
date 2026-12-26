@@ -1,6 +1,7 @@
 import { useContext } from "react"
-import type { ZylanceApi } from "@/Apis/Zylance/ZylanceApi"
-import { ZylanceContext } from "@/Contexts/ZylanceContext"
+
+import type { ZylanceApi } from "@/Apis/Zylance/ZylanceApi.ts"
+import { ZylanceContext } from "@/Contexts/ZylanceContext.tsx"
 
 export const useZylance = () => {
   const zylance = useContext(ZylanceContext)

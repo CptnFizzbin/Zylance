@@ -1,9 +1,8 @@
-import {
-  TextField as MuiTextField,
-  type TextFieldProps as MuiTextFieldProps,
-} from "@mui/material"
+import type { TextFieldProps as MuiTextFieldProps } from "@mui/material"
+import { TextField as MuiTextField } from "@mui/material"
 import type { FC } from "react"
-import { useFieldContext } from "../AppFormContext"
+
+import { useFieldContext } from "@/Integrations/tanstack-form/AppFormContext.ts"
 
 export type TextFieldProps = Omit<MuiTextFieldProps, "onChange" | "value"> & {}
 

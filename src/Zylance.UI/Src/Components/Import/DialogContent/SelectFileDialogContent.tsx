@@ -1,7 +1,8 @@
-import type { FileFilter } from "@Contract/models/File"
 import { Button, DialogActions, DialogContent } from "@mui/material"
 import type { FC } from "react"
-import { useImportService } from "@/Components/Import/ImportContext"
+
+import { useImportService } from "@/Components/Import/ImportService.ts"
+import type { FileFilter } from "@Contract/models/File"
 
 export const SelectFileDialogContent: FC = () => {
   const { form, cancelImport, uploadFile } = useImportService()
@@ -20,12 +21,12 @@ export const SelectFileDialogContent: FC = () => {
   return (
     <>
       <DialogContent>
-        <form.AppField name={"importFile"}>
+        <form.AppField name="importFile">
           {(field) => (
             <field.FilePickerField
               label="Select File"
               title="Select a file to import"
-              mode={"select"}
+              mode="select"
               filters={[allSupportedFilesFilter, ...fileFilters]}
               readonly
             />

@@ -1,6 +1,6 @@
+import { ZylanceActions, ZylanceEvents } from "$Generated/ZylanceConstants.ts"
+import type { ZylanceClient } from "@/Apis/Zylance/ZylanceClient.ts"
 import type * as VaultTypes from "@Contract/api/Vault"
-import { ZylanceActions, ZylanceEvents } from "$Generated/ZylanceConstants"
-import type { ZylanceClient } from "../ZylanceClient"
 
 export function createVaultApi(client: ZylanceClient) {
   return {

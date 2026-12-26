@@ -1,7 +1,9 @@
 import { ClickAwayListener, Stack } from "@mui/material"
-import { type FC, type SyntheticEvent, useRef, useState } from "react"
-import { FileMenu } from "@/Components/Desktop/FileBar/Menus/FileMenu.tsx"
-import { HelpMenu } from "@/Components/Desktop/FileBar/Menus/HelpMenu.tsx"
+import type { FC, SyntheticEvent } from "react"
+import { useRef, useState } from "react"
+
+import { FileMenu } from "./Menus/FileMenu.tsx"
+import { HelpMenu } from "./Menus/HelpMenu.tsx"
 
 export const DesktopMenuBar: FC = () => {
   const anchorRef = useRef<HTMLDivElement>(null)
@@ -29,7 +31,7 @@ export const DesktopMenuBar: FC = () => {
       <Stack
         direction="row"
         ref={anchorRef}
-        role={"menubar"}
+        role="menubar"
         aria-label="Desktop Menu Bar"
         sx={{
           zIndex: 10000,

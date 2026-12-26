@@ -5,7 +5,5 @@ export const Route = createFileRoute("/locked/unlock-vault")({
 })
 
 function RouteComponent() {
-  console.log("Rendering /_locked/vault/unlock route")
-
   return <div>Hello "/Vault/Unlock"!</div>
 }

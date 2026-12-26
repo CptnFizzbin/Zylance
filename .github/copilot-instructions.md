@@ -522,11 +522,11 @@ warnings.
 - Hot module replacement (HMR) for development
 - Configured in `Zylance.UI/vite.config.ts`
 
-**Biome**
+**ESLint**
 
-- Fast linter and formatter for JavaScript/TypeScript
-- Replaces ESLint and Prettier
-- Configuration in `Zylance.UI/biome.json`
+- Linting and formatting for JavaScript/TypeScript via the shared `@cptn-fizzbin/eslint-plugin` configs
+- Run `yarn lint` (or `yarn fix` to auto-fix) in `Zylance.UI`
+- Configuration in `Zylance.UI/eslint.config.ts`
 
 #### Testing
 
@@ -622,7 +622,7 @@ export const ComponentName: FC<ComponentProps> = (props) => {
     TypeScript configuration.
 
 - Linter notes:
-  - The project's Biome/TS settings may warn if `FC` is imported as a value
+  - The project's ESLint/TS settings may warn if `FC` is imported as a value
     instead of a type; use `import type { FC } from 'react'` when needed.
   - If you add a new component file, follow this pattern to reduce churn during
     reviews and keep CI/linting green.

@@ -8,9 +8,10 @@ import {
 } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { useEffect } from "react"
-import type { ZylanceState } from "@/Contexts/ZylanceContext"
-import { useZylance } from "@/Hooks/UseZylance"
-import TanStackQueryDevtools from "@/Integrations/tanstack-query/devtools"
+
+import type { ZylanceState } from "@/Contexts/ZylanceContext.tsx"
+import { useZylance } from "@/Hooks/UseZylance.ts"
+import TanStackQueryDevtools from "@/Integrations/tanstack-query/Devtools.tsx"
 
 interface ZylanceRouterContext {
   queryClient: QueryClient
@@ -28,6 +29,7 @@ function RootComponent() {
   useEffect(() => {
     // Marker to notify tests that React has loaded and the router is ready.
     // Tests will wait for this log before proceeding.
+    // eslint-disable-next-line no-console -- test harness marker
     console.log("Zylance Loaded")
   }, [])
 

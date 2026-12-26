@@ -8,7 +8,8 @@ import {
 } from "@mui/material"
 import { useStore } from "@tanstack/react-form"
 import type { FC } from "react"
-import { useImportService } from "@/Components/Import/ImportContext"
+
+import { useImportService } from "@/Components/Import/ImportService.ts"
 
 export const AccountsDialogContent: FC = () => {
   const { form, cancelImport, setAccounts } = useImportService()
@@ -29,13 +30,13 @@ export const AccountsDialogContent: FC = () => {
             </Typography>
           )}
           {accounts.map((account, i) => (
-            <Paper key={account.id} sx={{ padding: 2 }} variant={"outlined"}>
+            <Paper key={account.id} sx={{ padding: 2 }} variant="outlined">
               <Typography>{account.id}</Typography>
               <form.AppField name={`accounts[${i}].name`}>
-                {(subField) => <subField.TextField label={"Name"} />}
+                {(subField) => <subField.TextField label="Name" />}
               </form.AppField>
               <form.AppField name={`accounts[${i}].type`}>
-                {(subField) => <subField.TextField label={"Type"} />}
+                {(subField) => <subField.TextField label="Type" />}
               </form.AppField>
               <Typography>{account.currency}</Typography>
               <Typography>{account.balance}</Typography>

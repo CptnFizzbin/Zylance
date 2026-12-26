@@ -1,6 +1,6 @@
+import { ZylanceActions } from "$Generated/ZylanceConstants.ts"
+import type { ZylanceClient } from "@/Apis/Zylance/ZylanceClient.ts"
 import type * as FileTypes from "@Contract/api/File"
-import { ZylanceActions } from "$Generated/ZylanceConstants"
-import type { ZylanceClient } from "../ZylanceClient"
 
 export function createFileApi(client: ZylanceClient) {
   return {

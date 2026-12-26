@@ -1,12 +1,13 @@
 import { createFormHook } from "@tanstack/react-form"
+
 import {
   fieldContext,
   formContext,
-} from "@/Integrations/tanstack-form/AppFormContext"
-import { FilePickerField } from "@/Integrations/tanstack-form/Fields/FilePickerField"
-import { SelectField } from "@/Integrations/tanstack-form/Fields/SelectField"
-import { TextField } from "@/Integrations/tanstack-form/Fields/TextField"
-import { CheckboxField } from "./Fields/CheckboxField"
+} from "./AppFormContext.ts"
+import { CheckboxField } from "./Fields/CheckboxField.tsx"
+import { FilePickerField } from "./Fields/FilePickerField.tsx"
+import { SelectField } from "./Fields/SelectField.tsx"
+import { TextField } from "./Fields/TextField.tsx"
 
 export const { useAppForm } = createFormHook({
   fieldContext,

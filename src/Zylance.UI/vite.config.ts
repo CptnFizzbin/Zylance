@@ -1,4 +1,5 @@
 import * as path from "node:path"
+
 import babel from "@rolldown/plugin-babel"
 import { devtools } from "@tanstack/devtools-vite"
 import { tanstackRouter } from "@tanstack/router-plugin/vite"
@@ -51,7 +52,7 @@ export default defineConfig({
     alias: {
       "@": path.join(ZYLANCE_UI_DIR, "Src"),
       "@Contract": path.join(ZYLANCE_UI_DIR, "Generated", "zylance"),
-      $Generated: path.join(ZYLANCE_UI_DIR, "Generated"),
+      "$Generated": path.join(ZYLANCE_UI_DIR, "Generated"),
       "@Lib": path.join(ZYLANCE_UI_DIR, "Lib"),
     },
   },

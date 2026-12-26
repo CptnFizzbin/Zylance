@@ -150,9 +150,8 @@ project_info:
     run_desktop: "dotnet run --project Zylance.Desktop/Zylance.Desktop.csproj"
     run_ui_dev: "cd Zylance.UI && yarn start"
     format_csharp: "dotnet csharpier ."
-    format_typescript: "cd Zylance.UI && yarn format"
     lint_typescript: "cd Zylance.UI && yarn lint"
-    check_typescript: "cd Zylance.UI && yarn check"
+    fix_typescript: "cd Zylance.UI && yarn fix"
 
   # Common issues and solutions
   troubleshooting:
@@ -178,7 +177,7 @@ configuration:
       - "ms-dotnettools.csharp"
       - "ms-dotnettools.csdevkit"
       - "csharpier.csharpier-vscode"
-      - "biomejs.biome"
+      - "dbaeumer.vscode-eslint"
     
     jetbrains_rider:
       - "CSharpier plugin"
@@ -190,6 +189,6 @@ configuration:
       config_file: ".csharpierrc.json"
     
     typescript:
-      formatter: "Biome"
-      linter: "Biome"
-      config_file: "Zylance.UI/biome.json"
+      formatter: "ESLint (@cptn-fizzbin/eslint-plugin codeStyle)"
+      linter: "ESLint (@cptn-fizzbin/eslint-plugin)"
+      config_file: "Zylance.UI/eslint.config.ts"
