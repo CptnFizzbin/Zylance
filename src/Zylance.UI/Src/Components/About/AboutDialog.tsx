@@ -46,7 +46,7 @@ export const AboutDialog: FC<AboutDialogProps> = ({ onClose, ...props }) => {
             </Link>
           </Typography>
           <Typography variant="caption" color="text.secondary">
-            © 2026 Zylance Project. Licensed under MIT License.
+            © 2026 Zylance Project. Licensed under GPL-3.0-or-later.
           </Typography>
         </Box>
       </DialogContent>

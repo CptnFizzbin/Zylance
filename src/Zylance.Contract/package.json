@@ -1,5 +1,6 @@
 {
   "name": "@cptnfizzbin/zylance-contract",
+  "license": "GPL-3.0-or-later",
   "packageManager": "yarn@4.19.0",
   "scripts": {
     "build": "dotnet build ./Zylance.Contract.csproj",
