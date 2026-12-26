@@ -1,6 +1,6 @@
+import { ZylanceEvents } from "$Generated/ZylanceConstants.ts"
+import type { ZylanceClient } from "@/Apis/Zylance/ZylanceClient.ts"
 import type * as BackgroundTypes from "@Contract/api/Background"
-import { ZylanceEvents } from "$Generated/ZylanceConstants"
-import type { ZylanceClient } from "../ZylanceClient"
 
 export function createBackgroundApi(client: ZylanceClient) {
   return {

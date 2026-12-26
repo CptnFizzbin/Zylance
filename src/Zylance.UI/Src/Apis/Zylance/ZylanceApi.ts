@@ -1,6 +1,6 @@
-import { getTransport } from "@/Apis/Zylance/Transports/ITransport"
-import { ZylanceClient } from "@/Apis/Zylance/ZylanceClient"
-import * as Endpoints from "./Endpoints"
+import * as Endpoints from "./Endpoints/index.ts"
+import { getTransport } from "./Transports/ITransport.ts"
+import { ZylanceClient } from "./ZylanceClient.ts"
 
 export async function createZylanceApi() {
   const transport = await getTransport()

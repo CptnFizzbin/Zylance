@@ -1,6 +1,6 @@
+import { ZylanceActions } from "$Generated/ZylanceConstants.ts"
+import type { ZylanceClient } from "@/Apis/Zylance/ZylanceClient.ts"
 import type * as AccountTypes from "@Contract/api/Account"
-import { ZylanceActions } from "$Generated/ZylanceConstants"
-import type { ZylanceClient } from "../ZylanceClient"
 
 export function createAccountApi(client: ZylanceClient) {
   return {

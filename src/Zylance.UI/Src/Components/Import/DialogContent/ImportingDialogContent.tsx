@@ -5,7 +5,8 @@ import {
   LinearProgress,
 } from "@mui/material"
 import type { FC } from "react"
-import { useImportService } from "@/Components/Import/ImportContext"
+
+import { useImportService } from "@/Components/Import/ImportService.ts"
 
 export const ImportingDialogContent: FC = () => {
   const { cancelImport } = useImportService()

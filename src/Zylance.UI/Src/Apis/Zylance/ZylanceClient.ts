@@ -1,13 +1,10 @@
-import {
-  type ErrorPayload,
-  type EventPayload,
-  GatewayEnvelope,
-  type RequestPayload,
-  type ResponsePayload,
-} from "@Contract/lib/Envelope"
 import * as RxJs from "rxjs"
 import { v7 as uuidv7 } from "uuid"
-import type { ITransport } from "@/Apis/Zylance/Transports/ITransport"
+
+import type { ErrorPayload, EventPayload, RequestPayload, ResponsePayload } from "@Contract/lib/Envelope"
+import { GatewayEnvelope } from "@Contract/lib/Envelope"
+
+import type { ITransport } from "./Transports/ITransport.ts"
 
 type PendingRequest<TResolve, TError> = {
   resolve: (data: TResolve) => void
@@ -17,7 +14,7 @@ type PendingRequest<TResolve, TError> = {
 export type EventHandler<TData> = (data: TData) => void | Promise<void>
 export type Unsubscribe = () => void
 
-// biome-ignore lint/suspicious/noConfusingVoidType: used to represent absence of data in a request or event
+// `void` represents the absence of data in a request or event
 export type ObjectOrVoid = object | void
 
 export type RequestEndpoint<
@@ -37,25 +34,14 @@ export type EventListener<
   TEvtData extends ObjectOrVoid = void,
 > = (handler: (data: TEvtData) => void | Promise<void>) => Unsubscribe
 
-export class MessageError extends Error {
-  constructor(public readonly details: string) {
-    super(details)
-    this.name = "MessageError"
-  }
-
-  static throw(details: string): never {
-    throw new MessageError(details)
-  }
-}
-
 export class ZylanceClient {
   private readonly transport: ITransport
 
-  // biome-ignore lint/suspicious/noExplicitAny: Allow any type for event handlers to support various data shapes
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Allow any type for event handlers to support various data shapes
   private readonly pendingRequests: Map<string, PendingRequest<any, any>> =
     new Map()
 
-  // biome-ignore lint/suspicious/noExplicitAny: Allow any type for event handlers to support various data shapes
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Allow any type for event handlers to support various data shapes
   private readonly eventHandlers: Map<string, Set<EventHandler<any>>> =
     new Map()
 
@@ -97,8 +83,7 @@ export class ZylanceClient {
     return async (data: TReqData) => {
       return handler
         ? this.makeRequest<TReqData, TResData>(action, data).then((res) =>
-            handler(res),
-          )
+            handler(res))
         : this.makeRequest<TReqData, TReturn>(action, data)
     }
   }
@@ -159,7 +144,7 @@ export class ZylanceClient {
   }
 
   private onMessageReceived(message: string) {
-    console.log(`Received ${message}`)
+    console.debug(`Received ${message}`)
     const envelope = GatewayEnvelope.fromJSON(JSON.parse(message))
 
     switch (true) {
@@ -199,8 +184,7 @@ export class ZylanceClient {
           console.error(
             `Error in event handler for event "${eventName}":`,
             err,
-          ),
-        )
+          ))
     }
   }
 

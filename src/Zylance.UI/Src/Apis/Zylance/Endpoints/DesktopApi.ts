@@ -1,5 +1,5 @@
-import { ZylanceEvents } from "$Generated/ZylanceConstants"
-import type { ZylanceClient } from "../ZylanceClient"
+import { ZylanceEvents } from "$Generated/ZylanceConstants.ts"
+import type { ZylanceClient } from "@/Apis/Zylance/ZylanceClient.ts"
 
 export function createDesktopApi(client: ZylanceClient) {
   return {

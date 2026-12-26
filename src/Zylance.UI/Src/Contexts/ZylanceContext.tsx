@@ -1,15 +1,11 @@
-import type { VaultRef } from "@Contract/models/Vault"
 import { LinearProgress } from "@mui/material"
 import { useQuery } from "@tanstack/react-query"
-import {
-  createContext,
-  type FC,
-  type PropsWithChildren,
-  useEffect,
-  useMemo,
-  useState,
-} from "react"
-import { type ZylanceApi, zylanceApiPromise } from "@/Apis/Zylance/ZylanceApi"
+import type { FC, PropsWithChildren } from "react"
+import { createContext, useEffect, useMemo, useState } from "react"
+
+import type { ZylanceApi } from "@/Apis/Zylance/ZylanceApi.ts"
+import { zylanceApiPromise } from "@/Apis/Zylance/ZylanceApi.ts"
+import type { VaultRef } from "@Contract/models/Vault"
 
 export interface ZylanceState {
   currentVault: VaultRef | null
@@ -20,7 +16,8 @@ export const ZylanceContext = createContext<ZylanceState | null>(null)
 
 export const ZylanceProvider: FC<PropsWithChildren> = ({ children }) => {
   const [zylanceApi, setZylanceApi] = useState<ZylanceApi | null>(null)
-  const [currentVault, setCurrentVault] = useState<VaultRef | null>(null)
+  // `undefined` until a vault event arrives; until then the queried vault status is used.
+  const [vaultFromEvents, setVaultFromEvents] = useState<VaultRef | null | undefined>(undefined)
 
   useEffect(() => {
     zylanceApiPromise.then(setZylanceApi).catch((err: unknown) => {
@@ -33,14 +30,14 @@ export const ZylanceProvider: FC<PropsWithChildren> = ({ children }) => {
 
     const onVaultChanged = (data: { vaultRef?: VaultRef }) => {
       if (!data.vaultRef) return
-      setCurrentVault(data.vaultRef)
+      setVaultFromEvents(data.vaultRef)
     }
 
     const subscriptions = [
       zylanceApi.vault.onVaultOpened(onVaultChanged),
       zylanceApi.vault.onVaultUnlocked(onVaultChanged),
       zylanceApi.vault.onVaultLocked(onVaultChanged),
-      zylanceApi.vault.onVaultClosed(() => setCurrentVault(null)),
+      zylanceApi.vault.onVaultClosed(() => setVaultFromEvents(null)),
     ]
 
     return () => subscriptions.forEach((unsub) => void unsub())
@@ -57,10 +54,7 @@ export const ZylanceProvider: FC<PropsWithChildren> = ({ children }) => {
     staleTime: Number.POSITIVE_INFINITY,
   })
 
-  useEffect(() => {
-    if (!vaultStatus) return
-    setCurrentVault(vaultStatus)
-  }, [vaultStatus])
+  const currentVault = vaultFromEvents === undefined ? (vaultStatus ?? null) : vaultFromEvents
 
   const state = useMemo(() => {
     if (!zylanceApi) return null
@@ -74,7 +68,7 @@ export const ZylanceProvider: FC<PropsWithChildren> = ({ children }) => {
   if (!state) {
     return (
       <LinearProgress
-        variant={"indeterminate"}
+        variant="indeterminate"
         sx={{
           position: "absolute",
           top: 0,

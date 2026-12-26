@@ -1,13 +1,8 @@
-import {
-  FormControl,
-  FormHelperText,
-  InputLabel,
-  MenuItem,
-  Select,
-  type SelectProps,
-} from "@mui/material"
+import type { SelectProps } from "@mui/material"
+import { FormControl, FormHelperText, InputLabel, MenuItem, Select } from "@mui/material"
 import type { FC } from "react"
-import { useFieldContext } from "../AppFormContext"
+
+import { useFieldContext } from "@/Integrations/tanstack-form/AppFormContext.ts"
 
 export interface SelectFieldOption {
   value: string

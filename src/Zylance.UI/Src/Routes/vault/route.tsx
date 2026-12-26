@@ -1,15 +1,14 @@
 import { Box } from "@mui/material"
 import { createFileRoute, Outlet } from "@tanstack/react-router"
-import { AccountsPanel } from "@/Components/AccountsPanel/AccountsPanel"
-import { MenuRibbon } from "@/Components/MenuRibbon/MenuRibbon"
+
+import { AccountsPanel } from "@/Components/AccountsPanel/AccountsPanel.tsx"
+import { MenuRibbon } from "@/Components/MenuRibbon/MenuRibbon.tsx"
 
 export const Route = createFileRoute("/vault")({
   component: RouteComponent,
 })
 
 function RouteComponent() {
-  console.log("Rendering /vault route")
-
   return (
     <Box
       sx={{

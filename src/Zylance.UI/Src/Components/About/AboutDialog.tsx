@@ -1,14 +1,5 @@
-import {
-  Box,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  type DialogProps,
-  DialogTitle,
-  Link,
-  Typography,
-} from "@mui/material"
+import type { DialogProps } from "@mui/material"
+import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Link, Typography } from "@mui/material"
 import type { FC } from "react"
 
 export interface AboutDialogProps extends DialogProps {

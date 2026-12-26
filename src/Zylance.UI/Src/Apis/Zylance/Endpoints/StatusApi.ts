@@ -1,6 +1,6 @@
+import { ZylanceActions } from "$Generated/ZylanceConstants.ts"
+import type { ZylanceClient } from "@/Apis/Zylance/ZylanceClient.ts"
 import type * as StatusTypes from "@Contract/api/Status"
-import { ZylanceActions } from "$Generated/ZylanceConstants"
-import type { ZylanceClient } from "../ZylanceClient"
 
 export function createStatusApi(client: ZylanceClient) {
   return {

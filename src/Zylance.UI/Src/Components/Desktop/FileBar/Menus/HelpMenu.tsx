@@ -1,11 +1,12 @@
 import InfoOutlineIcon from "@mui/icons-material/InfoOutlined"
 import { ListItemIcon, ListItemText, MenuItem } from "@mui/material"
-import { type FC, useState } from "react"
+import type { FC } from "react"
+import { useState } from "react"
+
 import { AboutDialog } from "@/Components/About/AboutDialog.tsx"
-import {
-  FileBarMenu,
-  type MenuBarMenuProps,
-} from "@/Components/Desktop/FileBar/Menus/MenuBase.tsx"
+
+import type { MenuBarMenuProps } from "./MenuBase.tsx"
+import { FileBarMenu } from "./MenuBase.tsx"
 
 export const HelpMenu: FC<Omit<MenuBarMenuProps, "label">> = ({
   onClose,
@@ -15,7 +16,7 @@ export const HelpMenu: FC<Omit<MenuBarMenuProps, "label">> = ({
 
   return (
     <>
-      <FileBarMenu {...props} label={"Help"} onClose={onClose}>
+      <FileBarMenu {...props} label="Help" onClose={onClose}>
         <MenuItem
           onClick={() => {
             setAboutDialogOpen(true)

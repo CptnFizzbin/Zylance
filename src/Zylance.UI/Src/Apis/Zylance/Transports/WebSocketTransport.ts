@@ -1,4 +1,4 @@
-import type { ITransport } from "@/Apis/Zylance/Transports/ITransport"
+import type { ITransport } from "./ITransport.ts"
 
 export class WebSocketTransport implements ITransport {
   private socket: WebSocket

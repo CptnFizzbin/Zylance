@@ -6,8 +6,6 @@ export const Route = createFileRoute("/locked/")({
 })
 
 function RouteComponent() {
-  console.log("Rendering /_locked route")
-
   return (
     <Box sx={{ flexGrow: 1, overflow: "auto" }}>
       <Outlet />

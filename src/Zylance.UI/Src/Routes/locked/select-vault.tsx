@@ -11,15 +11,14 @@ import {
 } from "@mui/material"
 import { useMutation } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
-import { useZylance } from "@/Hooks/UseZylance"
+
+import { useZylance } from "@/Hooks/UseZylance.ts"
 
 export const Route = createFileRoute("/locked/select-vault")({
   component: RouteComponent,
 })
 
 function RouteComponent() {
-  console.log("Rendering /_locked/vault/select route")
-
   const navigate = Route.useNavigate()
   const { zylanceApi } = useZylance()
 
@@ -27,7 +26,7 @@ function RouteComponent() {
     mutationFn: async () => zylanceApi.vault.openVault(),
     onSuccess: (data) => {
       if (data.vaultRef) {
-        console.log("Vault opened successfully:", data.vaultRef)
+        console.debug("Vault opened successfully:", data.vaultRef)
         navigate({ to: "/locked/unlock-vault" })
       } else {
         openVaultMutation.reset()
@@ -44,7 +43,7 @@ function RouteComponent() {
     mutationFn: async () => zylanceApi.vault.createVault(),
     onSuccess: (data) => {
       if (data.vaultRef) {
-        console.log("Vault created successfully:", data.vaultRef)
+        console.debug("Vault created successfully:", data.vaultRef)
         navigate({ to: "/locked/unlock-vault" })
       } else {
         createVaultMutation.reset()
@@ -98,7 +97,7 @@ function RouteComponent() {
                 variant="h5"
                 component="h2"
                 gutterBottom
-                role={"heading"}
+                role="heading"
                 sx={{ fontWeight: "600", textAlign: "center", mb: 3 }}
               >
                 Select Your Vault

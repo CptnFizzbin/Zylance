@@ -1,6 +1,6 @@
+import { ZylanceActions } from "$Generated/ZylanceConstants.ts"
+import type { ZylanceClient } from "@/Apis/Zylance/ZylanceClient.ts"
 import type * as EchoTypes from "@Contract/api/Echo"
-import { ZylanceActions } from "$Generated/ZylanceConstants"
-import type { ZylanceClient } from "../ZylanceClient"
 
 export function createEchoApi(client: ZylanceClient) {
   return {
